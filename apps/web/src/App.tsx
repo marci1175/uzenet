@@ -7,7 +7,15 @@ import './App.css'
 function App() {
   return (
     <>
-      <div>Whats up yall!</div>
+      <div id="page">
+        <div id="title-card" className="border border-gray-800">
+          <h1 id="title" className="text-4xl mb-4">Uzenet</h1>
+          <div id="title-actions" className="flex gap-4">
+            <button className="title-button text-green-300">Login</button>
+            <button className="title-button">Register</button>
+          </div>
+        </div>
+      </div>
     </>
   )
 }
