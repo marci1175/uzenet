@@ -6,7 +6,6 @@
     // "outDir": "./dist",
 
     // Environment Settings
-    // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
     "target": "esnext",
     "types": [],
@@ -31,7 +30,8 @@
     // "noUnusedParameters": true,
     // "noFallthroughCasesInSwitch": true,
     // "noPropertyAccessFromIndexSignature": true,
-
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
     // Recommended Options
     "strict": true,
     "jsx": "react-jsx",
