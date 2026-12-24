@@ -53,6 +53,10 @@
   #social .button-icon {
     filter: invert(1) brightness(2);
   }
+
+  #github-logo {
+    fill: white;
+  }
 }
 
 .information-field {
@@ -87,12 +91,19 @@
   cursor: pointer;
   transition: filter 200ms ease;
 }
+
 .action-button:hover {
   filter: brightness(1.2);
 }
 
 .button {
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
   transition:
     filter 200ms ease,
     transform 200ms ease;

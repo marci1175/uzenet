@@ -1,0 +1,14 @@
+{
+  "title": {
+    "name": "Uzenet",
+    "login": "Login",
+    "register": "Register"
+  },
+  "register": {
+    "username": "Username",
+    "password": "Password",
+    "forgot_passw": "forgot password?",
+    "continue_google": "Continue with Google",
+    "continue_github": "Continue with GitHub"
+  }
+}

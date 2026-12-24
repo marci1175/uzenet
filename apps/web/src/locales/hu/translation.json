@@ -1,0 +1,14 @@
+{
+  "title": {
+    "name": "Uzenet",
+    "login": "Bejelentkezés",
+    "register": "Regisztráció"
+  },
+  "register": {
+    "username": "Felhasználónév",
+    "password": "Jelszó",
+    "forgot_passw": "elfelejtette jelszavát?",
+    "continue_google": "Folytatás Google-lel",
+    "continue_github": "Folytatás GitHubbal"
+  }
+}

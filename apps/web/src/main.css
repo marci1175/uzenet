@@ -18,6 +18,20 @@
   border-radius: 12px;
 }
 
+#register-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#register-title .button {
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 24px;
+}
+
 #locale-logo {
   transition: transform 200ms ease;
   cursor: pointer;
