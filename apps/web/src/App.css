@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 #page {
+  position: relative;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -18,9 +19,27 @@
 }
 
 .title-button {
-  transition: filter 200ms ease;
+  cursor: pointer;
+  transition: filter 200ms ease, transform 200ms ease;
 }
 
 .title-button:hover {
+  transform: scale(1.2);
   filter: brightness(1.4);
+}
+
+#locale-logo {
+  transition: transform 200ms ease;
+  cursor: pointer;
+  fill: var(--text);
+}
+
+#locale-logo:hover {
+  transform: scale(1.2);
+}
+
+#locale-selector {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
 }
