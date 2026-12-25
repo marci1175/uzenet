@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import express from "express";
-import { AppDataSource } from "./data-source.js";
+import { DBConnection } from "./data-source.js";
 import packageJson from "./../package.json" with { type: "json" };
 import routerMain from "./routers/router.js";
 
@@ -9,10 +9,9 @@ async function main(): Promise<void> {
     const version = packageJson.version;
     const service = packageJson.name;
 
-    AppDataSource.initialize().catch((err) => {
-        console.log("failed to init DB connection:", err);
-    }); 
-
+    // Init db connection
+    await DBConnection.initialize();
+    
     // Set the limit of the incoming requests
     app.use(
         express.json({
@@ -34,7 +33,7 @@ async function main(): Promise<void> {
     });
 
     app.listen(3030, "0.0.0.0", () => {
-        console.log("Listetning!");
+        console.log("Listening!");
     });
 }
 

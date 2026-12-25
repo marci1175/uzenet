@@ -1,11 +1,14 @@
 import express from "express";
+
 // Import all of the sub routers
-import accountMgmtEndpoint from "./account-management.js";
+import accountMgmt from "./account-management.js";
+import messageMgmt from "./messages.js";
 
 // Create main router instance
 const routerMain: express.Router = express.Router();
 
 // Add the subrouters
-routerMain.use("/api/v1/account", accountMgmtEndpoint);
+routerMain.use("/v1/account", accountMgmt);
+routerMain.use("/v1/messages", messageMgmt);
 
 export default routerMain;

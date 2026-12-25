@@ -2,17 +2,25 @@ import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
 
 @Entity()
 export class User {
-
-    @PrimaryGeneratedColumn({ type: "int" })
+    /** Unique identification number given to every user. */
+    @PrimaryGeneratedColumn()
     id!: number
 
-    @Column({ type: "boolean" })
-    firstName!: string
+    /** Describes seconds since epoch. (utc+0) */ 
+    @Column()
+    registration_date!: number
 
-    @Column({ type: "boolean" })
-    lastName!: string
+    /** Public username. */
+    @Column({ unique: true })
+    username!: string
 
-    @Column({ type: "int" })
-    age!: number
+    /** Plaintext password hashed via argon2. */
+    @Column()
+    hashed_password!: string
 
+    constructor(username: string, hashed_password: string) {
+        this.registration_date = Math.floor(Date.now() / 1000)
+        this.username = username
+        this.hashed_password = hashed_password
+    }
 }
