@@ -7,15 +7,15 @@ export class User {
     id!: number
 
     /** Describes seconds since epoch. (utc+0) */ 
-    @Column()
+    @Column({ type: "integer" })
     registration_date!: number
 
     /** Public username. */
-    @Column({ unique: true })
+    @Column({ type: "text", unique: true })
     username!: string
 
     /** Plaintext password hashed via argon2. */
-    @Column()
+    @Column({ type: "text" })
     hashed_password!: string
 
     constructor(username: string, hashed_password: string) {

@@ -7,7 +7,7 @@ export async function hashPassword(password: string): Promise<string> {
     });
 }
 
-/** Verifies if the hashed password is valid. */
+/** Verifies if the hashed password is valid. Returns `true` if everything is in order. */
 export async function verifyHash(password: string, hash: string): Promise<boolean> {
-    return await argon.verify(password, hash);
+    return await argon.verify(hash, password);
 }

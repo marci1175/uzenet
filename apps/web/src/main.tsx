@@ -8,13 +8,22 @@ import HuFlag from "./assets/flags/hu.svg?react";
 import BackArrow from "./assets/back-arrow.svg?react";
 import { UiState } from "./ui.tsx";
 import { useTranslation } from "react-i18next";
-import "./i18n.ts";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import i18n from "./i18n.ts";
+import { HttpClient } from "./api/client.ts";
+import { accountApi } from "./api/user-management.ts";
+import { type UserIdentification } from "common";
+
+const httpClient = new HttpClient(import.meta.env.VITE_API_URL);
+const clientApi = new accountApi(httpClient);
 
 function main() {
   const main_state = useState(UiState.Title);
   const { t } = useTranslation();
+  const [userIdentification, setUserIdentification] = useState<UserIdentification>({
+    username: "",
+    password: ""
+  });
 
   function renderContent(): React.JSX.Element {
     switch (main_state[0]) {
@@ -40,12 +49,20 @@ function main() {
             <div className="flex justify-between w-full gap-4">
               <div id="information-fields" className="flex flex-col gap-2">
                 <input
+                  onChange={ (input) => { setUserIdentification(prev => ({
+                    ...prev,
+                    username: input.target.value
+                  })) } }
                   className="information-field"
                   name="username"
                   id=""
                   placeholder={t("register.username")}
                 ></input>
                 <input
+                  onChange={ (input) => { setUserIdentification(prev => ({
+                    ...prev,
+                    password: input.target.value
+                  })) } }
                   className="information-field"
                   type="password"
                   id=""
@@ -69,7 +86,10 @@ function main() {
                 id="login-actions"
                 className="flex flex-col justify-center w-full self-stretch"
               >
-                <button className="action-button">{t("title.register")}</button>
+                <button onClick={async () => {
+                  let response = await clientApi.register(userIdentification);
+                  console.log(response.status);
+                }} className="action-button">{t("title.register")}</button>
                 <button className="text-xs">{t("register.forgot_passw")}</button>
               </div>
             </div>
